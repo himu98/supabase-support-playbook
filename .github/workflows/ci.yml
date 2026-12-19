@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests -t . -v
+      - run: python -m supportkit triage data/incoming_tickets.csv
+      - run: python -m supportkit metrics data/ticket_history.csv --end 2026-12-15
+
+  sql:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Postgres 16 with pg_stat_statements
+        run: |
+          docker run -d --name pg -p 5432:5432 -e POSTGRES_HOST_AUTH_METHOD=trust \
+            postgres:16 -c shared_preload_libraries=pg_stat_statements
+          for i in $(seq 1 30); do pg_isready -h localhost -U postgres && break; sleep 1; done
+      - name: Run every triage query
+        run: |
+          PSQL="psql -X -v ON_ERROR_STOP=1 -h localhost -U postgres"
+          $PSQL -c "CREATE EXTENSION pg_stat_statements;"
+          $PSQL -f sql/seed_practice_db.sql
+          for f in sql/0*.sql; do echo "== $f"; $PSQL -f "$f"; done

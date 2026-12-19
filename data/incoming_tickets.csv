@@ -1,0 +1,19 @@
+ticket_id,plan,subject,body,expected_category
+T1001,free,Lost my authenticator app,"I got a new phone and my authenticator app is gone. I can't log in to the dashboard and I don't have the recovery codes.",account_access
+T1002,free,Project paused?,"My project kvbwhqmsdtzxnrapclye says it is paused. I was away for two weeks. How do I get it back?",project_paused
+T1003,pro,Restricted after egress spike,"We got a notice that our org is restricted after we exceeded egress. Our app is in production and users get 402 errors. org: brightlane-studio",restrictions_quota
+T1004,pro,Charged twice this month,"I see two charges on my credit card for December. Can you send the invoice and refund one? org slug: tallow-and-co",billing
+T1005,free,Can't create a new project,"It says I hit the free project limit but I only have one project in this organization.",free_project_limit
+T1006,team,Move project to client's org,"We built a project for a client and need to transfer ownership to their organization. Project ref: qplmzaxnwbcvhtrdeyuo",org_admin
+T1007,pro,Too many connections error,"Since this morning our API returns 'remaining connection slots are reserved' and timeouts. Production is down for all our users.",technical_database
+T1008,free,Magic link emails not arriving,"My users don't receive the magic link email after sign up. Nothing in spam.",technical_auth
+T1009,pro,Upload to bucket fails,"Uploads to my storage bucket fail with 413 for files over 50MB.",technical_storage
+T1010,free,Edge function cold start,"My edge function takes 3 seconds on the first call. Is this a cold start?",technical_edge_functions
+T1011,team,Realtime channel disconnects,"Our realtime channel drops the websocket every few minutes.",technical_realtime
+T1012,pro,Invite a teammate,"How do I invite a new member to our organization with read-only access? org: harborline",org_admin
+T1013,free,Is the spend cap on by default?,"Before I upgrade to Pro I want to know how the spend cap works so I don't get a surprise bill.",billing
+T1014,pro,Slow query after migration,"After our last migration one query on the orders table went from 50ms to 4s. Project nxbqvcmwlaeztryupodk",technical_database
+T1015,free,Thank you,"Just wanted to say the docs were great. No question!",other
+T1016,enterprise,URGENT deleted table,"A teammate deleted our orders table in production by mistake. We need it back, this is an emergency. Project hzmqwvclkbrtnyadsxeo",technical_database
+T1017,pro,Database size over limit,"The usage page says our database size exceeded the plan quota. What is taking the space?",restrictions_quota
+T1018,free,Unpause free project,"How do I restore my project after it was paused for inactivity?",project_paused
